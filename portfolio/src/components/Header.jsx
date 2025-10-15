@@ -14,18 +14,13 @@ const Header = () => {
 
   useEffect(() => {
     const sections = navLinks.map(link => document.querySelector(link.href));
-
     let throttleTimeout;
     const handleScroll = () => {
-      if (throttleTimeout) {
-        return;
-      }
+      if (throttleTimeout) return;
 
       throttleTimeout = setTimeout(() => {
-        throttleTimeout = null; 
-
+        throttleTimeout = null;
         setIsScrolled(window.scrollY > 50);
-
         const scrollPosition = window.scrollY + 150;
         let currentSectionId = activeLink;
 
@@ -34,35 +29,33 @@ const Header = () => {
             currentSectionId = section.id;
           }
         }
-        
         if (activeLink !== currentSectionId) {
-            setActiveLink(currentSectionId);
+          setActiveLink(currentSectionId);
         }
-        
       }, 100);
     };
 
     window.addEventListener('scroll', handleScroll);
-    
     return () => {
       window.removeEventListener('scroll', handleScroll);
-      if (throttleTimeout) {
-        clearTimeout(throttleTimeout);
-      }
+      if (throttleTimeout) clearTimeout(throttleTimeout);
     };
   }, [activeLink]);
 
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 flex justify-center transition-all duration-300 ease-in-out ${isScrolled ? 'pt-4' : 'pt-6'}`}>
-      <nav className="px-5 py-3 bg-slate-900/60 backdrop-blur-xl rounded-full border border-slate-700/50 shadow-lg">
-        <ul className="flex items-center space-x-4">
+    // This header is now a single component for all screen sizes
+    <header className={`fixed top-0 left-0 right-0 z-50 flex justify-center transition-all duration-300 ease-in-out ${isScrolled ? 'pt-2 md:pt-4' : 'pt-4 md:pt-6'}`}>
+      <nav className="px-3 py-2 bg-slate-900/60 backdrop-blur-xl rounded-full border border-slate-700/50 shadow-lg">
+        <ul className="flex items-center space-x-1 md:space-x-2">
           {navLinks.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
-                // **** THIS IS THE FIX: Re-adding onClick provides instant feedback ****
                 onClick={() => setActiveLink(link.href.substring(1))}
-                className={`relative px-6 py-3 text-lg font-medium rounded-full transition-colors duration-300 ${
+                // **** RESPONSIVE CLASSES ADDED HERE ****
+                // On small screens: text-sm, px-3, py-2
+                // On medium screens and up (md:): text-lg, px-6, py-3
+                className={`relative px-3 py-2 text-sm md:px-6 md:py-3 md:text-lg font-medium rounded-full transition-colors duration-300 ${
                   activeLink === link.href.substring(1)
                     ? 'text-white'
                     : 'text-slate-200 hover:text-white' 
