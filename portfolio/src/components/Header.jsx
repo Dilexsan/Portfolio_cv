@@ -1,22 +1,87 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 
-const Header = () => (
-  <header className="bg-slate-900/80 backdrop-blur-lg sticky top-0 z-50 border-b border-slate-700/50">
-    <nav className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div className="flex items-center justify-between h-16">
-        <a href="#" className="text-2xl font-bold text-white tracking-tight">
-          Louds Dilexsan
-        </a>
-        <div className="hidden md:flex md:items-center md:space-x-8 text-base font-medium">
-          <a href="#projects" className="text-slate-300 hover:text-white transition">Projects</a>
-          <a href="#skills" className="text-slate-300 hover:text-white transition">Skills</a>
-          <a href="#achievements" className="text-slate-300 hover:text-white transition">Achievements</a>
-          <a href="#education" className="text-slate-300 hover:text-white transition">Education</a>
-          <a href="#contact" className="text-slate-300 hover:text-white transition">Contact</a>
-        </div>
-      </div>
-    </nav>
-  </header>
-);
+const navLinks = [
+  { href: '#about', label: 'About' },
+  { href: '#projects', label: 'Projects' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#achievements', label: 'Achievements' },
+  { href: '#contact', label: 'Contact' },
+];
+
+const Header = () => {
+  const [activeLink, setActiveLink] = useState('about');
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const sections = navLinks.map(link => document.querySelector(link.href));
+
+    let throttleTimeout;
+    const handleScroll = () => {
+      if (throttleTimeout) {
+        return;
+      }
+
+      throttleTimeout = setTimeout(() => {
+        throttleTimeout = null; 
+
+        setIsScrolled(window.scrollY > 50);
+
+        const scrollPosition = window.scrollY + 150;
+        let currentSectionId = activeLink;
+
+        for (const section of sections) {
+          if (section && scrollPosition >= section.offsetTop) {
+            currentSectionId = section.id;
+          }
+        }
+        
+        if (activeLink !== currentSectionId) {
+            setActiveLink(currentSectionId);
+        }
+        
+      }, 100);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (throttleTimeout) {
+        clearTimeout(throttleTimeout);
+      }
+    };
+  }, [activeLink]);
+
+  return (
+    <header className={`fixed top-0 left-0 right-0 z-50 flex justify-center transition-all duration-300 ease-in-out ${isScrolled ? 'pt-4' : 'pt-6'}`}>
+      <nav className="px-5 py-3 bg-slate-900/60 backdrop-blur-xl rounded-full border border-slate-700/50 shadow-lg">
+        <ul className="flex items-center space-x-4">
+          {navLinks.map((link) => (
+            <li key={link.href}>
+              <a
+                href={link.href}
+                // **** THIS IS THE FIX: Re-adding onClick provides instant feedback ****
+                onClick={() => setActiveLink(link.href.substring(1))}
+                className={`relative px-6 py-3 text-lg font-medium rounded-full transition-colors duration-300 ${
+                  activeLink === link.href.substring(1)
+                    ? 'text-white'
+                    : 'text-slate-200 hover:text-white' 
+                }`}
+              >
+                {activeLink === link.href.substring(1) && (
+                  <span
+                    className="absolute inset-0 bg-indigo-600 rounded-full"
+                    style={{ zIndex: -1 }}
+                  ></span>
+                )}
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+  );
+};
 
 export default Header;

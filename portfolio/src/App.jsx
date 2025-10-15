@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Projects from './components/Projects';
@@ -83,6 +83,7 @@ export default function App() {
     <>
       <style>{`
           html { scroll-behavior: smooth; }
+          section[id] { scroll-margin-top: 100px; }
           body { font-family: "Inter", sans-serif; background-color: #0f172a; }
           .glass-card { background: rgba(30, 41, 59, 0.5); backdrop-filter: blur(10px); border: 1px solid rgba(51, 65, 85, 0.5); }
           .status-tag { display: inline-block; padding: 0.25rem 0.6rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; }
@@ -94,7 +95,8 @@ export default function App() {
       
       <div className="bg-slate-900 text-slate-300">
         <Header />
-        <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+        {/* **** UPDATED: Changed pt-36 to pt-32 to reduce the gap **** */}
+        <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 pt-32">
             <Hero />
             <Projects projects={projectData} />
             <Skills skills={skillsData} />
