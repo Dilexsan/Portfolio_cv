@@ -1,4 +1,8 @@
 import React from 'react';
+// Corrected import statement (no curly braces)
+// Make sure you have a folder named 'assets' inside your 'src' folder,
+// and your image file 'profile.jpg' is inside it.
+import profile from '../assets/profile.jpg';
 
 const GradientText = ({ children }) => (
   <span className="bg-gradient-to-r from-sky-400 to-indigo-400 bg-clip-text text-transparent">
@@ -7,7 +11,6 @@ const GradientText = ({ children }) => (
 );
 
 const Hero = () => (
-  // **** UPDATED: Changed grid layout for responsiveness ****
   <section id="about" className="flex flex-col-reverse md:grid md:grid-cols-3 gap-8 items-center mb-28">
     <div className="md:col-span-2 text-center md:text-left">
       <h1 className="text-4xl md:text-6xl font-extrabold text-white mb-4 tracking-tighter">
@@ -25,10 +28,14 @@ const Hero = () => (
         </a>
       </div>
     </div>
-    {/* **** UPDATED: Removed 'hidden' class to make it always visible **** */}
     <div className="mb-8 md:mb-0">
         <div className="bg-slate-800 rounded-full w-48 h-48 md:w-64 md:h-64 mx-auto flex items-center justify-center border-4 border-slate-700">
-            <svg className="w-24 h-24 md:w-32 md:h-32 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+            {/* The <img> tag is correctly implemented */}
+            <img 
+              src={profile} 
+              alt="Profile of Louds Dilexsan" 
+              className="rounded-full w-full h-full object-cover" 
+            />
         </div>
     </div>
   </section>
