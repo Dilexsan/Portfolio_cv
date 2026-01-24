@@ -17,8 +17,9 @@ const Hero = () => (
         Computer Engineering <GradientText>Undergraduate</GradientText>
       </h1>
       <p className="max-w-2xl text-lg text-slate-400 mb-8 mx-auto md:mx-0">
-        A dedicated and ambitious 3rd-year student specializing in building robust web and mobile applications. I'm actively seeking an internship where I can contribute to meaningful projects and expand my professional experience.
-      </p>
+Computer Engineering undergraduate with hands-on experience in Machine Learning, Natural Language Pro-
+cessing, and software development. Skilled in building AI-driven backend systems, transformer-based models,
+RESTful APIs, and data processing pipelines using Python, FastAPI, and modern ML frameworks.      </p>
       <div className="flex items-center justify-center md:justify-start space-x-4">
          <a href="https://github.com/Dilexsan" target="_blank" rel="noopener noreferrer" className="inline-flex items-center px-6 py-3 border border-slate-600 text-base font-medium rounded-md text-white bg-slate-800 hover:bg-slate-700 transition shadow-lg hover:shadow-sky-500/20">
             GitHub

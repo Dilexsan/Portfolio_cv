@@ -11,40 +11,58 @@ import Footer from './components/Footer';
 // --- DATA ---
 const projectData = [
   {
-    title: 'Online Shipping System',
+    title: 'Intelligent Multimodal Interaction System',
     status: 'Finished',
-    description: 'A full-stack web app helping truck owners find available jobs based on their location.',
-    tags: ['React JS', 'Spring Boot', 'MySQL'],
+    description: 'A hands-free computing experience integrating emotion recognition, gesture control, and voice commands.',
+    tags: ['Python', 'Scikit-learn', 'Machine Learning'],
   },
   {
-    title: 'QR-based Attendance',
-    status: 'On Going',
-    description: 'A comprehensive system with a mobile app for QR scanning and a web app for management.',
-    tags: ['Flutter', 'Spring Boot', 'ReactJS'],
+    title: 'RAG PDF Question Answering System',
+    status: 'Finished',
+    description: 'A Retrieval-Augmented Generation system for context-aware querying of uploaded PDF documents.',
+    tags: ['LangChain', 'Transformers', 'FastAPI', 'ChromaDB'],
   },
   {
-    title: 'Smart Garden App',
+    title: 'YouTube Comment Analyser',
     status: 'Finished',
-    description: 'A social mobile app for gardening enthusiasts to connect and share experiences.',
-    tags: ['Flutter', 'Firebase'],
+    description: 'An NLP-driven tool that scrapes and analyzes YouTube comments to provide sentiment summaries and creator insights.',
+    tags: ['Python', 'Transformers', 'NLP', 'API Development'],
   },
+  {
+    title: 'Receipt Analysing Mobile App',
+    status: 'Finished',
+    description: 'A financial tracking app that uses OCR/extraction to log expenses from receipts and visualize spending trends.',
+    tags: ['React', 'Express.js', 'FastAPI', 'PostgreSQL'],
+  },
+  {
+    title: 'Inventory Management System',
+    status: 'Finished',
+    description: 'A real-time stock tracking solution with automated alerts for expiration dates and supply levels.',
+    tags: ['React', 'Express.js', 'PostgreSQL'],
+  },
+  {
+    title: 'File Navigation Node Package',
+    status: 'Finished',
+    description: 'A terminal-based file browser featuring a command palette and real-time filtering for CLI efficiency.',
+    tags: ['Node.js', 'Blessed', 'CLI'],
+  }
 ];
 
 const skillsData = {
-  Languages: ['C++', 'Python', 'Java', 'JavaScript', 'Dart', 'C#'],
-  'Web & Backend': ['ReactJS', 'Spring Boot'],
-  Mobile: ['Flutter', 'Firebase'],
-  Databases: ['MySQL', 'Mongo DB'],
-  'ML Libraries': ['Pandas', 'Numpy', 'Matplotlib', 'Scikit-learn'],
-  'Tools & Platforms': ['Git & GitHub', 'VS Code', 'IntelliJ IDEA', 'Android Studio', 'Figma'],
-  Methodologies: ['Agile', 'Jira'],
-  'Soft Skills': ['Teamwork', 'Problem Solving', 'Communication', 'Leadership'],
+  Languages: ['C++', 'Python', 'C#', 'Java', 'Matlab', 'JavaScript'],
+  'AI Development': ['LangChain', 'Computer Vision', 'Transformers', 'Gemini API', 'RAG', 'YOLO'],
+  'Machine Learning': ['Pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'Scikit-learn'],
+  'Web & Backend': ['React.js', 'Express.js', 'Flask', 'FastAPI', 'Spring Boot'],
+  Databases: ['MySQL', 'MongoDB'],
+  'Project Management': ['Jira', 'Agile Methodology'],
+  'Tools & Platforms': ['Colab', 'Figma'],
+  'Soft Skills': ['Teamwork', 'Communication', 'Presentation', 'Leadership', 'Problem Solving', 'Typing (40 WPM)'],
 };
 
 const achievementsData = [
     {
-        title: 'Peradeniya Aces 12-Hour Coding Competition',
-        description: 'Participant in 2022 and 2023 editions.',
+        title: 'Paper Accepted, ICARC 2026 ',
+        description: '6th International Conference on Advanced Research in Computing.',
     },
     {
         title: 'Soft Skill Development Program',

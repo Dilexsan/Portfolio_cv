@@ -16,7 +16,6 @@ const Education = () => (
             <p className="text-sky-400 font-semibold text-lg">
                 Faculty of Engineering, University of Ruhuna, Sri Lanka
             </p>
-            <p className="text-slate-400 mt-1">Current GPA: 2.76</p>
         </div>
     </section>
 );
