@@ -1,10 +1,12 @@
 import React, { useEffect } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
+import WorkExperience from './components/WorkExperience';
 import Projects from './components/Projects';
 import Skills from './components/Skills';
 import Achievements from './components/Achievements';
 import Education from './components/Education';
+import References from './components/References';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
@@ -116,10 +118,12 @@ export default function App() {
         {/* **** UPDATED: Changed pt-36 to pt-32 to reduce the gap **** */}
         <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 pt-32">
             <Hero />
+            <WorkExperience />
             <Projects projects={projectData} />
             <Skills skills={skillsData} />
             <Achievements achievements={achievementsData} />
             <Education />
+            <References />
             <Contact />
         </main>
         <Footer />

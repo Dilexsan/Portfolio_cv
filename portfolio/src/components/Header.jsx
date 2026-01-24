@@ -2,9 +2,11 @@ import React, { useState, useEffect } from 'react';
 
 const navLinks = [
   { href: '#about', label: 'About' },
+  { href: '#work-experience', label: 'Work Experience' },
   { href: '#projects', label: 'Projects' },
   { href: '#skills', label: 'Skills' },
   { href: '#achievements', label: 'Achievements' },
+  { href: '#references', label: 'References' },
   { href: '#contact', label: 'Contact' },
 ];
 
